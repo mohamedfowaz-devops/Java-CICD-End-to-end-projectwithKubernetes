@@ -12,14 +12,13 @@ pipeline {
         //git branch: 'main',
       }
     }
-    stage('Build and Test') {
-      steps {
-        
-        // build the project and create a JAR file
-        sh 'cd Java-CICD-End-to-end-projectwithKubernetes/spring-boot-app'
-        sh 'mvn clean package'
-      }
+   stage('Build and Test') {
+    steps {
+        dir('spring-boot-app') {
+            sh 'mvn clean package'
+        }
     }
+}
     stage('Static Code Analysis') {
       environment {
         SONAR_URL = "http://localhost:9000"
