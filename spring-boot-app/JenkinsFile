@@ -2,7 +2,7 @@ pipeline {
  agent {
     docker {
         image 'abhishekf5/maven-abhishek-docker-agent:v1'
-        args '-v /var/run/docker.sock:/var/run/docker.sock --add-host=host.docker.internal:host-gateway'
+        args '--group-add 110 -v /var/run/docker.sock:/var/run/docker.sock --add-host=host.docker.internal:host-gateway'
     }
 }
   stages {
