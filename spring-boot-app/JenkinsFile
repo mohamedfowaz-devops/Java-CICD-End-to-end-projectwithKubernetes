@@ -16,7 +16,8 @@ pipeline {
       steps {
         sh 'ls -ltr'
         // build the project and create a JAR file
-        sh 'cd Java-CICD-End-to-end-projectwithKubernetes/spring-boot-app && mvn clean package'
+        sh 'cd Java-CICD-End-to-end-projectwithKubernetes/spring-boot-app'
+        sh 'mvn clean package'
       }
     }
     stage('Static Code Analysis') {
