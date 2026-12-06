@@ -19,16 +19,27 @@ pipeline {
         }
     }
 }
-    stage('Static Code Analysis') {
-      environment {
-        SONAR_URL = "http://localhost:9000"
-      }
-      steps {
-        withCredentials([string(credentialsId: 'sonarqube', variable: 'SONAR_AUTH_TOKEN')]) {
-          sh 'cd Java-CICD-End-to-end-projectwithKubernetes/spring-boot-app && mvn sonar:sonar -Dsonar.login=$SONAR_AUTH_TOKEN -Dsonar.host.url=${SONAR_URL}'
-        }
-      }
+   stage('Static Code Analysis') {
+    environment {
+        SONAR_URL = 'http://host.docker.internal:9000'
     }
+    steps {
+        dir('spring-boot-app') {
+            withCredentials([
+                string(
+                    credentialsId: 'sonarqube',
+                    variable: 'SONAR_AUTH_TOKEN'
+                )
+            ]) {
+                sh '''
+                    mvn sonar:sonar \
+                      -Dsonar.host.url=${SONAR_URL} \
+                      -Dsonar.token=${SONAR_AUTH_TOKEN}
+                '''
+            }
+        }
+    }
+}
     stage('Build and Push Docker Image') {
       environment {
         DOCKER_IMAGE = "mohamedfowaz/java-cicd:${BUILD_NUMBER}"
